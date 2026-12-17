@@ -5,6 +5,9 @@ commands:
   - name: "PHP version is not RC"
     command: "php -v"
     not_expected: "RC"
+  - name: "php8.6-cli package is >= 8.6.1-1 (security release 2026-12-17)"
+    command: "v=$(dpkg-query -W -f='${Version}' php8.6-cli); dpkg --compare-versions $v ge 8.6.1-1 && echo $v '>=' 8.6.1-1 || echo $v '<' 8.6.1-1"
+    expected: ">= 8.6.1-1"
 
 php_module:
   - name: "PHP Module: intl"
