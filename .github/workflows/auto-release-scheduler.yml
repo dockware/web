@@ -2,7 +2,7 @@ name: Auto Release Scheduler
 run-name: Release approved version as latest
 
 # releases the version approved with "make release version=x.y.z" (.release) as latest.
-# runs every 2 hours and when .release is pushed to main. If the version already exists on Docker Hub,
+# runs every hour and when .release is pushed to main. If the version already exists on Docker Hub,
 # nothing happens. CircleCI itself always pushes, so overwrite an existing version with release.yml.
 # CircleCI only builds the version if it matches .release.
 
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   schedule:
     # not at minute 0: GitHub delays or drops scheduled runs at the start of the hour (high load)
-    - cron: "23 */2 * * *"
+    - cron: "23 * * * *"
   push:
     branches:
       - main
