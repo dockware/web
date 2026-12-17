@@ -163,7 +163,8 @@ commands:
             sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
             echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
             sudo apt-get update
-            sudo apt-get install -y php8.4-cli php8.4-xml unzip
+            # sury upgrades shared libs (libpcre2), so needrestart opens an interactive dialog and the job hangs
+            sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y php8.4-cli php8.4-xml unzip
             php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
             php composer-setup.php
             sudo mv composer.phar /usr/local/bin/composer
